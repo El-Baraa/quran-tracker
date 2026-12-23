@@ -1,908 +1,172 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="متابعة قراءة طلاب مركز الإمام الإسلامي بالصف البلد">
   <title>متابعة قراءة القرآن الكريم</title>
-
-  <!-- Open Graph / Social Preview -->
-  <meta name="title" content="الإمام الإسلامي بالصف البلد | الدورة التأهيلية">
-  <meta name="description"
-    content="متابعة قراءة طلاب مركز الإمام الإسلامي بفرع الصف البلد خاص بالدورة التأهيلية">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://el-baraa.github.io/quran-tracker/">
-  <meta property="og:title" content="الإمام الإسلامي بالصف البلد | الدورة التأهيلية">
-  <meta property="og:description"
-    content="متابعة قراءة طلاب مركز الإمام الإسلامي بفرع الصف البلد خاص بالدورة التأهيلية">
-  <meta property="og:image" content="https://el-baraa.github.io/quran-tracker/Image1.png">
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  
-  <style>
-    :root {
-      --green: #166534;
-      --green-dark: #14532d;
-      --green-light: #dcfce7;
-      --blue-light: #e0f2fe;
-      --red: #b91c1c;
-      --red-light: #fee2e2;
-      --orange: #92400e;
-      --background: #f3f7f4;
-      --card: #ffffff;
-      --border: #d1d5db;
-      --text: #1f2937;
-      --muted: #6b7280;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
-
-    header {
-      background: linear-gradient(135deg, #166534, #0f766e);
-      color: white;
-      padding: 25px 15px;
-      text-align: center;
-      box-shadow: 0 3px 12px rgba(0,0,0,.15);
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-    }
-
-    header p {
-      margin: 0;
-      opacity: .9;
-    }
-
-    main {
-      width: min(1100px, 94%);
-      margin: 22px auto;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .welcome {
-      color: var(--green-dark);
-      font-weight: bold;
-    }
-
-    button {
-      border: none;
-      border-radius: 9px;
-      min-height: 42px;
-      padding: 9px 16px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    button:hover {
-      transform: translateY(-1px);
-      filter: brightness(.96);
-    }
-
-    .login-btn,
-    .save-btn {
-      background: var(--green);
-      color: white;
-    }
-
-    .logout-btn {
-      background: var(--red-light);
-      color: var(--red);
-    }
-
-    .admin-btn {
-      background: #fef3c7;
-      color: var(--orange);
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 14px rgba(0,0,0,.07);
-    }
-
-    .section-title {
-      color: var(--green);
-      margin: 0 0 16px;
-      font-size: 21px;
-    }
-
-    .day-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 9px;
-      margin-bottom: 18px;
-    }
-
-    .day-tab {
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      color: var(--green);
-    }
-
-    .day-tab.active {
-      background: var(--green);
-      color: white;
-    }
-
-    .day-tab small {
-      display: block;
-      font-size: 11px;
-      margin-top: 4px;
-      opacity: .8;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .stat {
-      text-align: center;
-      border-radius: 12px;
-      padding: 15px 8px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 25px;
-      margin-bottom: 5px;
-    }
-
-    .stat.total {
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-
-    .stat.read {
-      background: var(--green-light);
-      color: var(--green);
-    }
-
-    .stat.not-read {
-      background: var(--red-light);
-      color: var(--red);
-    }
-
-    .stat.rate {
-      background: #fef3c7;
-      color: var(--orange);
-    }
-
-    .table-wrapper {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 700px;
-    }
-
-    th,
-    td {
-      border: 1px solid var(--border);
-      padding: 11px 8px;
-      text-align: center;
-    }
-
-    th {
-      background: #ecfdf5;
-      color: var(--green);
-    }
-
-    .read {
-      color: var(--green);
-      font-weight: bold;
-    }
-
-    .not-read {
-      color: var(--red);
-      font-weight: bold;
-    }
-
-    .rate-cell {
-      font-weight: bold;
-      color: var(--orange);
-    }
-
-    .edit-panel {
-      display: none;
-      border: 2px solid #bbf7d0;
-      background: #f0fdf4;
-    }
-
-    .edit-panel.visible {
-      display: block;
-    }
-
-    .edit-info {
-      background: white;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 15px;
-      color: var(--green-dark);
-      font-weight: bold;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
-
-    input,
-    select {
-      width: 100%;
-      min-height: 43px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 15px;
-      background: white;
-    }
-
-    .delete-btn {
-      background: var(--red-light);
-      color: var(--red);
-      margin-top: 12px;
-    }
-
-    .message {
-      display: none;
-      padding: 10px;
-      border-radius: 8px;
-      margin-top: 12px;
-    }
-
-    .message.success {
-      display: block;
-      background: var(--green-light);
-      color: var(--green-dark);
-    }
-
-    .message.error {
-      display: block;
-      background: var(--red-light);
-      color: var(--red);
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 10;
-      inset: 0;
-      background: rgba(0,0,0,.55);
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-    }
-
-    .modal.show {
-      display: flex;
-    }
-
-    .modal-box {
-      background: white;
-      width: min(430px, 100%);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.2);
-    }
-
-    .modal-box h2 {
-      color: var(--green);
-      margin-top: 0;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 15px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-    }
-
-    .close-btn {
-      background: #e5e7eb;
-      color: #374151;
-    }
-
-    .error-text {
-      color: var(--red);
-      min-height: 22px;
-      margin: 10px 0 0;
-      font-size: 14px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 5px 0 25px;
-    }
-
-    @media (max-width: 700px) {
-      .day-tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="Script.js" defer></script>
 </head>
 
 <body>
-
-  <header>
-    <h1>📖 متابعة قراءة القرآن الكريم</h1>
-    <p>قراءة جزء واحد يوميًا من الأحد إلى الخميس</p>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand-mark" aria-hidden="true">۞</div>
+      <div class="brand-copy">
+        <p class="header-kicker">مركز الإمام الإسلامي · الصف البلد</p>
+        <h1>متابعة قراءة القرآن الكريم</h1>
+        <p class="header-description">قراءة جزء واحد يوميًا من الأحد إلى الخميس</p>
+      </div>
+      <div class="header-decoration" aria-hidden="true">﷽</div>
+    </div>
   </header>
 
-  <main>
-    <div class="top-bar">
-      <div class="welcome" id="welcomeText">
-        أنت الآن في وضع المشاهدة العامة
+  <main class="page-container">
+    <section class="toolbar" aria-label="حالة الحساب">
+      <div class="welcome-wrap">
+        <span class="welcome-dot" aria-hidden="true"></span>
+        <p class="welcome-text" id="welcomeText">أنت الآن في وضع المشاهدة العامة</p>
+      </div>
+      <div class="toolbar-actions">
+        <span class="sync-status" id="syncStatus" role="status">جارٍ التحقق من الاتصال...</span>
+        <button class="button button-primary" id="openLogin" type="button">🔐 دخول بالرمز</button>
+        <button class="button button-quiet-danger" id="logoutBtn" type="button" hidden>تسجيل الخروج</button>
+      </div>
+    </section>
+
+    <section class="panel overview-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">لوحة المتابعة</p>
+          <h2 id="summaryTitle">ملخص اليوم</h2>
+          <p class="section-description">اختر اليوم لمراجعة سجل الطلاب ونسبة الإنجاز.</p>
+        </div>
+        <div class="week-label" id="weekLabel">الأسبوع الحالي</div>
       </div>
 
-      <div>
-        <button class="login-btn" id="openLogin">
-          🔐 دخول بالرمز
-        </button>
+      <nav class="day-tabs" id="dayTabs" aria-label="اختيار يوم القراءة"></nav>
 
-        <button class="logout-btn" id="logoutBtn" style="display:none;">
-          تسجيل الخروج
-        </button>
+      <div class="stats-grid" aria-live="polite">
+        <article class="stat-card stat-total">
+          <span class="stat-icon" aria-hidden="true">👥</span>
+          <div>
+            <strong class="stat-value" id="totalStudents">7</strong>
+            <span class="stat-label">إجمالي الطلاب</span>
+          </div>
+        </article>
+        <article class="stat-card stat-read">
+          <span class="stat-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong class="stat-value" id="readCount">0</strong>
+            <span class="stat-label">قرأوا اليوم</span>
+          </div>
+        </article>
+        <article class="stat-card stat-not-read">
+          <span class="stat-icon" aria-hidden="true">⌛</span>
+          <div>
+            <strong class="stat-value" id="notReadCount">7</strong>
+            <span class="stat-label">لم يقرأوا اليوم</span>
+          </div>
+        </article>
+        <article class="stat-card stat-rate">
+          <span class="stat-icon" aria-hidden="true">٪</span>
+          <div>
+            <strong class="stat-value" id="todayRate">0%</strong>
+            <span class="stat-label">معدل الإنجاز</span>
+          </div>
+        </article>
       </div>
-    </div>
+    </section>
 
-    <section class="card">
-      <h2 class="section-title" id="summaryTitle">ملخص اليوم</h2>
-
-      <div class="day-tabs" id="dayTabs"></div>
-
-      <div class="stats">
-        <div class="stat total">
-          <strong id="totalStudents">7</strong>
-          إجمالي الطلاب
+    <section class="panel records-panel">
+      <div class="section-heading records-heading">
+        <div>
+          <p class="eyebrow">سجل الطلاب</p>
+          <h2>حالة القراءة</h2>
+          <p class="section-description">السجل مشترك؛ أي قراءة تُسجَّل تظهر لباقي الزوار بعد المزامنة.</p>
         </div>
-
-        <div class="stat read">
-          <strong id="readCount">0</strong>
-          قرأوا اليوم
-        </div>
-
-        <div class="stat not-read">
-          <strong id="notReadCount">0</strong>
-          لم يقرأوا اليوم
-        </div>
-
-        <div class="stat rate">
-          <strong id="todayRate">0%</strong>
-          معدل اليوم
-        </div>
+        <span class="count-pill" id="visibleCount">0 من 7 قرأوا</span>
       </div>
 
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
-              <th>الطالب</th>
-              <th>حالة اليوم</th>
-              <th>الجزء</th>
-              <th>أيام القراءة هذا الأسبوع</th>
-              <th>المعدل الأسبوعي</th>
+              <th scope="col">الطالب</th>
+              <th scope="col">حالة اليوم</th>
+              <th scope="col">الجزء</th>
+              <th scope="col">أيام القراءة هذا الأسبوع</th>
+              <th scope="col">المعدل الأسبوعي</th>
             </tr>
           </thead>
-
           <tbody id="studentsTable"></tbody>
         </table>
       </div>
+      <p class="table-note" id="tableNote">يتم تحديث البيانات تلقائيًا من قاعدة البيانات المشتركة.</p>
     </section>
 
-    <section class="card edit-panel" id="editPanel">
-      <h2 class="section-title">تعديل سجل القراءة</h2>
+    <section class="panel edit-panel" id="editPanel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">تحديث السجل</p>
+          <h2>تسجيل قراءة جديدة</h2>
+          <p class="section-description">اختر الجزء الذي تمت قراءته لهذا اليوم.</p>
+        </div>
+        <span class="edit-badge">منطقة تسجيل</span>
+      </div>
 
       <div class="edit-info" id="editInfo"></div>
-
       <div class="form-grid">
-        <div id="studentSelectContainer">
+        <div class="field" id="studentSelectContainer">
           <label for="studentSelect">اختر الطالب</label>
           <select id="studentSelect"></select>
         </div>
-
-        <div>
+        <div class="field">
           <label for="partSelect">الجزء المقروء</label>
           <select id="partSelect">
             <option value="">اختر الجزء</option>
-            <option value="1">الجزء 1</option>
-            <option value="2">الجزء 2</option>
-            <option value="3">الجزء 3</option>
-            <option value="4">الجزء 4</option>
-            <option value="5">الجزء 5</option>
+            <option value="1">الجزء الأول</option>
+            <option value="2">الجزء الثاني</option>
+            <option value="3">الجزء الثالث</option>
+            <option value="4">الجزء الرابع</option>
+            <option value="5">الجزء الخامس</option>
           </select>
         </div>
-
-        <button class="save-btn" id="saveReading">
-          تسجيل القراءة
-        </button>
+        <button class="button button-primary save-button" id="saveReading" type="button">حفظ القراءة</button>
       </div>
 
-      <button class="delete-btn" id="deleteReading">
-        حذف قراءة هذا اليوم
-      </button>
-
-      <div id="message" class="message"></div>
+      <div class="edit-actions">
+        <button class="button button-danger" id="deleteReading" type="button">حذف قراءة هذا اليوم</button>
+        <p class="form-hint">يمكن للطالب تعديل سجله، بينما يستطيع المشرف تعديل سجل أي طالب.</p>
+      </div>
+      <div class="message" id="message" role="status" aria-live="polite"></div>
     </section>
+
+    <footer class="page-footer">
+      <span class="footer-symbol" aria-hidden="true">۞</span>
+      <p>نسأل الله القبول والتوفيق للجميع.</p>
+      <p class="footer-small">تُحفظ القراءات على قاعدة بيانات مشتركة لتظهر لجميع المستخدمين.</p>
+    </footer>
   </main>
 
-  <footer>
-    البيانات محفوظة على هذا الجهاز باستخدام التخزين المحلي للمتصفح.
-  </footer>
-
-  <div class="modal" id="loginModal">
-    <div class="modal-box">
-      <h2>🔐 الدخول بالرمز</h2>
-
-      <p>
-        أدخل الرمز الخاص بك لفتح سجل القراءة.
-      </p>
-
-      <input
-        id="codeInput"
-        type="password"
-        placeholder="اكتب الرمز هنا"
-        autocomplete="off"
-      />
-
-      <div class="error-text" id="loginError"></div>
-
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="modal-symbol" aria-hidden="true">🔐</div>
+      <h2 id="loginTitle">الدخول إلى سجل القراءة</h2>
+      <p class="modal-description">أدخل رمز الدخول الخاص بك لفتح صلاحية التسجيل.</p>
+      <label class="login-label" for="codeInput">رمز الدخول</label>
+      <input id="codeInput" type="password" placeholder="اكتب الرمز هنا" autocomplete="off">
+      <p class="error-text" id="loginError" role="alert"></p>
       <div class="modal-actions">
-        <button class="login-btn" id="loginBtn">
-          دخول
-        </button>
-
-        <button class="close-btn" id="closeLogin">
-          إلغاء
-        </button>
+        <button class="button button-primary" id="loginBtn" type="button">دخول</button>
+        <button class="button button-secondary" id="closeLogin" type="button">إلغاء</button>
       </div>
-    </div>
+    </section>
   </div>
-
-  <script>
-    const STUDENTS = [
-      "البراء عيد",
-      "أحمد محمد",
-      "محمد مصطفى",
-      "محمد أحمد",
-      "أدهم صبري",
-      "عمر أشرف",
-      "عبدالله محمود"
-    ];
-
-    const CODES = {
-      "Q7!bA#29xL": "البراء عيد",
-      "M4@hK8!pZ2": "أحمد محمد",
-      "T9#nR5@vL8": "محمد مصطفى",
-      "X3!qW7#sK6": "محمد أحمد",
-      "B8@dF2!mZ9": "أدهم صبري",
-      "R6#yP4@cN7": "عمر أشرف",
-      "H2!uJ9#eQ5": "عبدالله محمود",
-
-      "ADM!nQ7#vR4$L9": "ADMIN"
-    };
-
-    const DAYS = [
-      { key: "sunday", name: "الأحد" },
-      { key: "monday", name: "الاثنين" },
-      { key: "tuesday", name: "الثلاثاء" },
-      { key: "wednesday", name: "الأربعاء" },
-      { key: "thursday", name: "الخميس" }
-    ];
-
-    const STORAGE_KEY = "quran-tracker-final-version";
-
-    let currentUser = null;
-    let selectedDay = getCurrentDay();
-    let data = loadData();
-
-    function getCurrentDay() {
-      const dayNumber = new Date().getDay();
-
-      if (dayNumber >= 0 && dayNumber <= 4) {
-        return DAYS[dayNumber].key;
-      }
-
-      return "sunday";
-    }
-
-    function getWeekId() {
-      const date = new Date();
-      const day = date.getDay();
-
-      date.setDate(date.getDate() - day);
-
-      return [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0")
-      ].join("-");
-    }
-
-    function createEmptyData() {
-      return {
-        weekId: getWeekId(),
-        readings: {
-          sunday: {},
-          monday: {},
-          tuesday: {},
-          wednesday: {},
-          thursday: {}
-        }
-      };
-    }
-
-    function loadData() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-        if (!saved || saved.weekId !== getWeekId()) {
-          return createEmptyData();
-        }
-
-        DAYS.forEach(day => {
-          if (!saved.readings[day.key]) {
-            saved.readings[day.key] = {};
-          }
-        });
-
-        return saved;
-      } catch {
-        return createEmptyData();
-      }
-    }
-
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    function getSelectedStudent() {
-      if (currentUser === "ADMIN") {
-        return document.getElementById("studentSelect").value;
-      }
-
-      return currentUser;
-    }
-
-    function renderDayTabs() {
-      const container = document.getElementById("dayTabs");
-      container.innerHTML = "";
-
-      DAYS.forEach(day => {
-        const button = document.createElement("button");
-
-        const count = Object.keys(data.readings[day.key]).length;
-
-        button.className =
-          "day-tab" + (selectedDay === day.key ? " active" : "");
-
-        button.innerHTML = `
-          ${day.name}
-          <small>${count} قرأوا</small>
-        `;
-
-        button.addEventListener("click", () => {
-          selectedDay = day.key;
-          updatePartSelect();
-          renderAll();
-        });
-
-        container.appendChild(button);
-      });
-    }
-
-    function getWeeklyCount(student) {
-      return DAYS.filter(day => {
-        return data.readings[day.key][student];
-      }).length;
-    }
-
-    function renderTable() {
-      const tbody = document.getElementById("studentsTable");
-      const todayReadings = data.readings[selectedDay];
-
-      tbody.innerHTML = "";
-
-      let readCount = 0;
-
-      STUDENTS.forEach(student => {
-        const part = todayReadings[student];
-        const weeklyCount = getWeeklyCount(student);
-        const weeklyRate = Math.round((weeklyCount / 5) * 100);
-
-        if (part) {
-          readCount++;
-        }
-
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-          <td><strong>${student}</strong></td>
-          <td class="${part ? "read" : "not-read"}">
-            ${part ? "✓ قرأ" : "✗ لم يقرأ"}
-          </td>
-          <td>
-            ${part ? "الجزء " + part : "-"}
-          </td>
-          <td>
-            ${weeklyCount} من 5 أيام
-          </td>
-          <td class="rate-cell">
-            ${weeklyRate}%
-          </td>
-        `;
-
-        tbody.appendChild(row);
-      });
-
-      const notReadCount = STUDENTS.length - readCount;
-      const rate = Math.round((readCount / STUDENTS.length) * 100);
-
-      document.getElementById("readCount").textContent = readCount;
-      document.getElementById("notReadCount").textContent = notReadCount;
-      document.getElementById("todayRate").textContent = rate + "%";
-
-      const dayName = DAYS.find(day => day.key === selectedDay).name;
-      document.getElementById("summaryTitle").textContent =
-        "ملخص يوم " + dayName;
-    }
-
-    function renderStudentSelect() {
-      const select = document.getElementById("studentSelect");
-
-      select.innerHTML = "";
-
-      STUDENTS.forEach(student => {
-        const option = document.createElement("option");
-        option.value = student;
-        option.textContent = student;
-        select.appendChild(option);
-      });
-
-      if (currentUser !== "ADMIN" && currentUser) {
-        select.value = currentUser;
-      }
-    }
-
-    function updatePartSelect() {
-      const student = getSelectedStudent();
-
-      if (!student) {
-        return;
-      }
-
-      const currentPart = data.readings[selectedDay][student] || "";
-      document.getElementById("partSelect").value = currentPart;
-    }
-
-    function renderEditPanel() {
-      const panel = document.getElementById("editPanel");
-      const selectContainer =
-        document.getElementById("studentSelectContainer");
-      const info = document.getElementById("editInfo");
-
-      if (!currentUser) {
-        panel.classList.remove("visible");
-        return;
-      }
-
-      panel.classList.add("visible");
-
-      if (currentUser === "ADMIN") {
-        selectContainer.style.display = "block";
-        info.textContent = "أنت داخل بصلاحيات المشرف ويمكنك تعديل سجل أي طالب.";
-      } else {
-        selectContainer.style.display = "none";
-        info.textContent = `أنت تعدل سجل الطالب: ${currentUser}`;
-      }
-
-      renderStudentSelect();
-      updatePartSelect();
-    }
-
-    function renderLoginState() {
-      const welcome = document.getElementById("welcomeText");
-      const loginButton = document.getElementById("openLogin");
-      const logoutButton = document.getElementById("logoutBtn");
-
-      if (!currentUser) {
-        welcome.textContent = "أنت الآن في وضع المشاهدة العامة";
-        loginButton.style.display = "inline-block";
-        logoutButton.style.display = "none";
-      } else if (currentUser === "ADMIN") {
-        welcome.textContent = "تم الدخول بصلاحيات المشرف";
-        loginButton.style.display = "none";
-        logoutButton.style.display = "inline-block";
-      } else {
-        welcome.textContent = `تم الدخول باسم: ${currentUser}`;
-        loginButton.style.display = "none";
-        logoutButton.style.display = "inline-block";
-      }
-    }
-
-    function renderAll() {
-      renderDayTabs();
-      renderTable();
-      renderEditPanel();
-      renderLoginState();
-    }
-
-    function showMessage(text, type = "success") {
-      const message = document.getElementById("message");
-
-      message.textContent = text;
-      message.className = "message " + type;
-
-      setTimeout(() => {
-        message.textContent = "";
-        message.className = "message";
-      }, 3000);
-    }
-
-    function saveReading() {
-      if (!currentUser) {
-        showMessage("يجب تسجيل الدخول أولًا.", "error");
-        return;
-      }
-
-      const student = getSelectedStudent();
-      const part = document.getElementById("partSelect").value;
-
-      if (!student) {
-        showMessage("يرجى اختيار الطالب.", "error");
-        return;
-      }
-
-      if (!part) {
-        showMessage("يرجى اختيار الجزء المقروء.", "error");
-        return;
-      }
-
-      data.readings[selectedDay][student] = part;
-      saveData();
-
-      showMessage(`تم تسجيل الجزء ${part} للطالب ${student}.`);
-      renderAll();
-    }
-
-    function deleteReading() {
-      if (!currentUser) {
-        return;
-      }
-
-      const student = getSelectedStudent();
-
-      if (!data.readings[selectedDay][student]) {
-        showMessage("لا توجد قراءة مسجلة لهذا الطالب في هذا اليوم.", "error");
-        return;
-      }
-
-      const confirmed = confirm(
-        `هل تريد حذف قراءة ${student} ليوم ${getDayName(selectedDay)}؟`
-      );
-
-      if (!confirmed) {
-        return;
-      }
-
-      delete data.readings[selectedDay][student];
-      saveData();
-
-      showMessage("تم حذف القراءة.");
-      renderAll();
-    }
-
-    function getDayName(key) {
-      return DAYS.find(day => day.key === key).name;
-    }
-
-    function login() {
-      const input = document.getElementById("codeInput");
-      const error = document.getElementById("loginError");
-      const code = input.value.trim();
-
-      if (!CODES[code]) {
-        error.textContent = "الرمز غير صحيح.";
-        return;
-      }
-
-      currentUser = CODES[code];
-
-      input.value = "";
-      error.textContent = "";
-
-      document.getElementById("loginModal").classList.remove("show");
-
-      renderAll();
-    }
-
-    document.getElementById("openLogin").addEventListener("click", () => {
-      document.getElementById("loginModal").classList.add("show");
-      document.getElementById("codeInput").focus();
-    });
-
-    document.getElementById("closeLogin").addEventListener("click", () => {
-      document.getElementById("loginModal").classList.remove("show");
-      document.getElementById("loginError").textContent = "";
-    });
-
-    document.getElementById("loginBtn").addEventListener("click", login);
-
-    document.getElementById("codeInput").addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        login();
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentUser = null;
-      renderAll();
-    });
-
-    document
-      .getElementById("saveReading")
-      .addEventListener("click", saveReading);
-
-    document
-      .getElementById("deleteReading")
-      .addEventListener("click", deleteReading);
-
-    document
-      .getElementById("studentSelect")
-      .addEventListener("change", updatePartSelect);
-
-    renderAll();
-  </script>
 </body>
+
 </html>
